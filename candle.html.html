@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🕯️ Make a Wish, Dhivya</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700;800&display=swap" rel="stylesheet">
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:#fff;
+    background:linear-gradient(-45deg,#ff4b91,#ff6f61,#ffb347,#7f5af0);
+    background-size:400% 400%;
+    animation:bgAnimation 10s ease infinite;
+    overflow:hidden;
+    position:relative;
+}
+
+@keyframes bgAnimation{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+h1{
+    font-size:38px;
+    font-weight:800;
+    text-shadow:0 0 15px white;
+    margin-bottom:10px;
+    z-index:2;
+}
+
+.subtitle{
+    font-size:18px;
+    opacity:.9;
+    margin-bottom:20px;
+    z-index:2;
+}
+
+.cake-wrap{
+    position:relative;
+    z-index:2;
+    font-size:220px;
+    line-height:1;
+    animation:bounce 2s infinite;
+}
+
+.flame{
+    position:absolute;
+    top:-30px;
+    left:50%;
+    transform:translateX(-50%);
+    font-size:60px;
+    animation:flicker .3s infinite alternate;
+}
+
+@keyframes flicker{
+    from{ opacity:1; transform:translateX(-50%) scale(1); }
+    to{ opacity:.7; transform:translateX(-50%) scale(.9); }
+}
+
+@keyframes bounce{
+    0%,100%{ transform:translateY(0); }
+    50%{ transform:translateY(-15px); }
+}
+
+.countdown{
+    margin-top:30px;
+    font-size:100px;
+    font-weight:800;
+    text-shadow:0 0 25px gold, 0 0 50px white;
+    z-index:2;
+    min-height:120px;
+}
+
+.wish{
+    font-size:26px;
+    font-weight:600;
+    margin-top:15px;
+    z-index:2;
+    display:none;
+}
+
+a.back{
+    display:none;
+    margin-top:30px;
+    padding:12px 30px;
+    border-radius:50px;
+    background:linear-gradient(45deg,#ff4081,#ff9800);
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+    box-shadow:0 10px 20px rgba(0,0,0,.3);
+    z-index:2;
+    transition:.3s;
+}
+
+a.back:hover{
+    transform:translateY(-4px) scale(1.05);
+}
+
+.confetti{
+    position:fixed;
+    width:12px;
+    height:12px;
+    border-radius:2px;
+    animation:fall linear forwards;
+    z-index:5;
+    top:-20px;
+}
+
+@keyframes fall{
+    0%{ transform:translateY(-100px) rotate(0deg); }
+    100%{ transform:translateY(120vh) rotate(720deg); }
+}
+
+@media(max-width:600px){
+    .cake-wrap{ font-size:130px; }
+    .flame{ font-size:40px; top:-20px; }
+    .countdown{ font-size:70px; }
+    h1{ font-size:26px; }
+}
+</style>
+</head>
+<body>
+
+<h1>🎂 Make a Wish, Dhivya! 🎂</h1>
+<div class="subtitle">Get ready to blow the candle...</div>
+
+<div class="cake-wrap">
+    <span class="flame" id="flame">🕯️</span>
+    🎂
+</div>
+
+<div class="countdown" id="countdown"></div>
+<div class="wish" id="wishText">✨ Wish granted! Happy Birthday, Dhivya! 💖</div>
+
+<a class="back" id="backBtn" href="index.html">🎈 Back to the Party</a>
+
+<script>
+const countdownEl = document.getElementById("countdown");
+const flameEl = document.getElementById("flame");
+const wishText = document.getElementById("wishText");
+const backBtn = document.getElementById("backBtn");
+
+const colors = ["#ff1744","#ffd600","#00e676","#00b0ff","#ff4081","#ffffff","#ff9100"];
+
+function launchConfetti(){
+    for(let i=0;i<150;i++){
+        setTimeout(() => {
+            const c = document.createElement("div");
+            c.className = "confetti";
+            c.style.left = Math.random()*100 + "vw";
+            c.style.backgroundColor = colors[Math.floor(Math.random()*colors.length)];
+            const duration = 3 + Math.random()*4;
+            c.style.animationDuration = duration + "s";
+            document.body.appendChild(c);
+            setTimeout(() => c.remove(), duration*1000);
+        }, i*15);
+    }
+}
+
+let count = 1;
+function runCountdown(){
+    if(count <= 3){
+        countdownEl.textContent = count;
+        count++;
+        setTimeout(runCountdown, 1000);
+    } else {
+        // Blow out the candle
+        flameEl.style.display = "none";
+        countdownEl.textContent = "💨";
+        wishText.style.display = "block";
+        backBtn.style.display = "inline-block";
+        launchConfetti();
+    }
+}
+
+window.onload = () => {
+    setTimeout(runCountdown, 800);
+};
+</script>
+
+</body>
+</html>
